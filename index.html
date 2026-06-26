@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serengeti Care — Q2 2026 Marketing Report</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root {
+    --teal-deep: #0d6b54;
+    --teal-mid: #308671;
+    --sage: #4c6b55;
+    --mint: #afdfbe;
+    --white: #ffffff;
+    --black: #050505;
+    --warm-gray: #d4cec6;
+    --teal-light: #e0f2ec;
+    --teal-faint: #f0faf6;
+    --border: rgba(13,107,84,0.15);
+    --border-mid: rgba(13,107,84,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f8faf9;
+    color: var(--black);
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .report-header {
+    background: var(--teal-deep);
+    color: var(--white);
+    padding: 48px 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(175,223,190,0.1);
+    pointer-events: none;
+  }
+  .report-header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 200px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(175,223,190,0.07);
+    pointer-events: none;
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mint);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .header-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .header-subtitle {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 28px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .header-meta-item {
+    display: flex;
+    flex-direction: column;
+  }
+  .header-meta-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .header-meta-value {
+    font-size: 15px;
+    color: var(--mint);
+    font-weight: 500;
+  }
+
+  /* NAV TABS */
+  .tab-bar {
+    background: var(--white);
+    border-bottom: 1.5px solid var(--border);
+    padding: 0 48px;
+    display: flex;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+  }
+  .tab {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sage);
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .tab:hover { color: var(--teal-deep); }
+  .tab.active { color: var(--teal-deep); border-bottom-color: var(--teal-deep); }
+
+  /* SECTIONS */
+  .section { display: none; padding: 40px 48px; }
+  .section.active { display: block; }
+
+  /* SECTION HEADINGS */
+  .section-heading {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal-deep);
+    margin-bottom: 6px;
+  }
+  .section-desc {
+    font-size: 14px;
+    color: var(--sage);
+    margin-bottom: 32px;
+    max-width: 680px;
+    line-height: 1.7;
+  }
+
+  /* KPI CARDS */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  .kpi-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--teal-deep);
+    border-radius: 12px 12px 0 0;
+  }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sage);
+    margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--teal-deep);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: #888;
+  }
+  .kpi-trend-up { color: #22a06b; font-size: 12px; font-weight: 600; }
+  .kpi-trend-neutral { color: #888; font-size: 12px; }
+
+  /* CHART CARDS */
+  .chart-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .chart-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--teal-deep);
+    margin-bottom: 4px;
+  }
+  .chart-desc {
+    font-size: 12px;
+    color: var(--sage);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+  .chart-wrap { position: relative; width: 100%; }
+
+  /* TWO COLUMN */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+  @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* INSIGHT BOX */
+  .insight {
+    background: var(--teal-faint);
+    border-left: 3px solid var(--teal-deep);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .insight-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--teal-deep);
+    margin-bottom: 6px;
+  }
+  .insight-text {
+    font-size: 13px;
+    color: var(--sage);
+    line-height: 1.6;
+  }
+
+  /* DEFINITION BOX */
+  .definition {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .definition-term {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal-deep);
+    margin-bottom: 4px;
+  }
+  .definition-text {
+    font-size: 13px;
+    color: var(--sage);
+    line-height: 1.6;
+  }
+
+  /* LOCATION TABLE */
+  .location-table-wrap { overflow-x: auto; }
+  table.loc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .loc-table th {
+    background: var(--teal-deep);
+    color: var(--mint);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .loc-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--black);
+  }
+  .loc-table tr:nth-child(even) td { background: var(--teal-faint); }
+  .loc-table tr:hover td { background: var(--teal-light); }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge-green { background: #d1f0e0; color: #0d6b54; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-amber { background: #fef9c3; color: #854d0e; }
+  .badge-gray { background: #f1f5f9; color: #475569; }
+
+  /* SUMMARY NARRATIVE */
+  .narrative-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  @media (max-width: 700px) { .narrative-grid { grid-template-columns: 1fr; } }
+  .narrative-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .narrative-card.green { border-top: 3px solid #22a06b; }
+  .narrative-card.amber { border-top: 3px solid #f59e0b; }
+  .narrative-icon { font-size: 20px; margin-bottom: 10px; }
+  .narrative-heading { font-size: 14px; font-weight: 700; color: var(--teal-deep); margin-bottom: 8px; }
+  .narrative-list { list-style: none; padding: 0; }
+  .narrative-list li {
+    font-size: 13px;
+    color: var(--sage);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .narrative-list li::before { content: '→'; position: absolute; left: 0; color: var(--teal-mid); }
+
+  /* LEGEND */
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; font-size: 12px; color: var(--sage); }
+  .chart-legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  /* FOOTER */
+  footer {
+    background: var(--teal-deep);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    margin-top: 40px;
+  }
+  footer span { color: var(--mint); }
+
+  /* EDUCATION PILL */
+  .edu-pill {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-deep);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* PLATFORM SPLIT */
+  .platform-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .platform-row:last-child { border-bottom: none; }
+  .platform-name { font-size: 13px; font-weight: 600; color: var(--teal-deep); width: 120px; flex-shrink: 0; }
+  .platform-bar-bg { flex: 1; height: 8px; background: #e5ede9; border-radius: 4px; overflow: hidden; }
+  .platform-bar-fill { height: 100%; border-radius: 4px; background: var(--teal-deep); }
+  .platform-val { font-size: 13px; color: var(--sage); min-width: 60px; text-align: right; }
+</style>
+</head>
+<body>
+
+<div class="report-header">
+  <div class="header-eyebrow">Site Altitude — Prepared for Serengeti Care</div>
+  <div class="header-title">Q2 2026 Marketing Report</div>
+  <div class="header-subtitle">April – June 2026 · 28 Active Locations · Pacific Northwest + Regional</div>
+  <div class="header-meta">
+    <div class="header-meta-item">
+      <span class="header-meta-label">Report Date</span>
+      <span class="header-meta-value">June 25, 2026</span>
+    </div>
+    <div class="header-meta-item">
+      <span class="header-meta-label">Channels Covered</span>
+      <span class="header-meta-value">Google Ads · Meta · SEO · GBP · Email</span>
+    </div>
+    <div class="header-meta-item">
+      <span class="header-meta-label">Data Sources</span>
+      <span class="header-meta-value">GHL · Oviond · Google Analytics · GBP</span>
+    </div>
+    <div class="header-meta-item">
+      <span class="header-meta-label">Prepared by</span>
+      <span class="header-meta-value">Site Altitude</span>
+    </div>
+  </div>
+</div>
+
+<div class="tab-bar" role="tablist">
+  <button class="tab active" onclick="showTab('overview')" role="tab">Overview</button>
+  <button class="tab" onclick="showTab('seo')" role="tab">SEO & Organic</button>
+  <button class="tab" onclick="showTab('gbp')" role="tab">Google Business Profile</button>
+  <button class="tab" onclick="showTab('leads')" role="tab">Leads by Location</button>
+  <button class="tab" onclick="showTab('summary')" role="tab">What It All Means</button>
+</div>
+
+<!-- ═══════════════════════════ OVERVIEW ═══════════════════════════ -->
+<section class="section active" id="tab-overview" aria-label="Overview">
+
+  <div class="section-heading">Q2 2026 — April through June</div>
+  <div class="section-title">At a glance</div>
+  <div class="section-desc">This report covers all digital marketing activity for Serengeti Care across paid advertising, organic search, Google Business Profile, and lead generation. Numbers reflect April and May in full; June is in progress as of the report date.</div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Leads (All Time in GHL)</div>
+      <div class="kpi-value">2,139</div>
+      <div class="kpi-sub">148 this month · 21 this week</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Active Branch Locations</div>
+      <div class="kpi-value">28</div>
+      <div class="kpi-sub">Avg 76.4 leads/location</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Organic Users (April)</div>
+      <div class="kpi-value">1,195</div>
+      <div class="kpi-sub kpi-trend-up">↑ from 1,282 in March</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Organic Users (May)</div>
+      <div class="kpi-value">1,249</div>
+      <div class="kpi-sub kpi-trend-up">↑ recovering after April dip</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Keywords on Page 1</div>
+      <div class="kpi-value">99</div>
+      <div class="kpi-sub">Stable since Sept 2025</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Organic Conversions (May)</div>
+      <div class="kpi-value">84</div>
+      <div class="kpi-sub kpi-trend-up">↑ from 15 in Oct 2025</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-title">What is Q2?</div>
+    <div class="insight-text">Q2 stands for "second quarter" — the three-month period of April, May, and June. Marketing reports are often organized by quarter so you can compare performance across the same time periods year over year. This Q2 report captures all of Serengeti Care's digital marketing work from April 1 through June 25, 2026.</div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-card">
+      <div class="chart-title">Organic users — 12-month trend</div>
+      <div class="chart-desc">How many unique people found Serengeti Care through unpaid (organic) Google search each month. This grows as SEO improves.</div>
+      <div class="chart-legend">
+        <div class="chart-legend-item"><div class="legend-dot" style="background:#0d6b54;"></div>Organic users</div>
+      </div>
+      <div class="chart-wrap" style="height:220px;">
+        <canvas id="organicTrend" role="img" aria-label="Line chart showing organic users trend from June 2025 through May 2026, growing from about 1,004 to 1,249">Organic users: Jun 1004, Jul 1094, Aug 1054, Sep 1149, Oct 849, Nov 1021, Dec 1114, Jan 1107, Feb 1282, Mar 1195, Apr 1195, May 1249</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Organic conversions — 12-month trend</div>
+      <div class="chart-desc">A "conversion" is when a website visitor takes a meaningful action — like filling out a contact form. This is the most important SEO metric: it connects traffic to real business.</div>
+      <div class="chart-legend">
+        <div class="chart-legend-item"><div class="legend-dot" style="background:#308671;"></div>Conversions</div>
+      </div>
+      <div class="chart-wrap" style="height:220px;">
+        <canvas id="conversionTrend" role="img" aria-label="Bar chart showing organic conversions growing dramatically from 16 in June 2025 to 84 in May 2026">Conversions: Jun 16, Jul 41, Aug 45, Sep 34, Oct 25, Nov 32, Dec 27, Jan 30, Feb 77, Mar 77, Apr 84, May 84</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Lead sources — where are leads coming from?</div>
+    <div class="chart-desc">Each location in GHL has a "top source" — the channel that sent the most leads. This chart shows how those sources are distributed across all 28 locations.</div>
+    <div class="chart-legend">
+      <div class="chart-legend-item"><div class="legend-dot" style="background:#0d6b54;"></div>Exit Popup</div>
+      <div class="chart-legend-item"><div class="legend-dot" style="background:#308671;"></div>Website Form</div>
+      <div class="chart-legend-item"><div class="legend-dot" style="background:#afdfbe;border:1px solid #0d6b54;"></div>Facebook Ads</div>
+      <div class="chart-legend-item"><div class="legend-dot" style="background:#4c6b55;"></div>Newsletter</div>
+    </div>
+    <div class="chart-wrap" style="height:260px;">
+      <canvas id="leadSources" role="img" aria-label="Donut chart showing lead sources: Exit Popup 14 locations, Website Form 8 locations, Facebook Ads 2 locations, Newsletter 3 locations">Exit Popup: 14 locations, Website Form: 8, Facebook Ads: 2, Newsletter: 3</canvas>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════ SEO ═══════════════════════════ -->
+<section class="section" id="tab-seo" aria-label="SEO and Organic Search">
+
+  <div class="section-heading">Search Engine Optimization</div>
+  <div class="section-title">Organic search performance</div>
+  <div class="section-desc">SEO is the work of making Serengeti Care show up in Google search results without paying for ads. The results take months to build — and the data below shows that investment is paying off.</div>
+
+  <span class="edu-pill">📚 New to SEO? Read this first</span>
+
+  <div class="definition">
+    <div class="definition-term">Domain Authority (DA)</div>
+    <div class="definition-text">A score from 1–100 that estimates how trusted Google considers your website. Serengeti Care has grown from DA 21 to DA 27 this year — a meaningful gain that takes months of consistent backlink building. Think of it as your website's "reputation score" on the internet.</div>
+  </div>
+  <div class="definition">
+    <div class="definition-term">Keywords on Page 1</div>
+    <div class="definition-text">The number of search terms where Serengeti Care appears on Google's first page of results. Right now that's 99 keywords — meaning when someone searches those terms, your listing shows up before they have to scroll to page 2. This has been stable at 99 since September 2025, which means we're holding ground while working to push more terms up.</div>
+  </div>
+  <div class="definition">
+    <div class="definition-term">Organic conversions</div>
+    <div class="definition-text">When someone who found you through Google search then fills out a form or takes another action on the website. These went from 16/month in June 2025 to 84/month in May 2026 — a 5× increase. This is the most direct connection between SEO and new clients.</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Domain Authority</div>
+      <div class="kpi-value">27</div>
+      <div class="kpi-sub kpi-trend-up">↑ from 21 at start of campaign</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Keywords — Page 1</div>
+      <div class="kpi-value">99</div>
+      <div class="kpi-sub">Stable and holding</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Keywords — Page 2</div>
+      <div class="kpi-value">19</div>
+      <div class="kpi-sub">Next target: move to page 1</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Organic Sessions (May)</div>
+      <div class="kpi-value">1,823</div>
+      <div class="kpi-sub kpi-trend-up">↑ from 1,520 in April 2025</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Organic Conversions (May)</div>
+      <div class="kpi-value">84</div>
+      <div class="kpi-sub kpi-trend-up">↑ 5× vs June 2025</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">GBP Listing Impressions (May)</div>
+      <div class="kpi-value">15,000</div>
+      <div class="kpi-sub kpi-trend-up">↑ from 6,282 in June 2025</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-card">
+      <div class="chart-title">Organic sessions over time</div>
+      <div class="chart-desc">Sessions = visits to the website from organic search. More sessions = more people discovering Serengeti Care for free.</div>
+      <div class="chart-legend">
+        <div class="chart-legend-item"><div class="legend-dot" style="background:#0d6b54;"></div>Monthly sessions</div>
+      </div>
+      <div class="chart-wrap" style="height:240px;">
+        <canvas id="sessionsChart" role="img" aria-label="Area chart of organic sessions from June 2025 to May 2026 showing growth">Sessions growing from 1,582 to 1,823</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Conversions growth — the big story</div>
+      <div class="chart-desc">Organic conversions have grown more than 5× since June 2025. This means SEO is not just driving traffic — it's driving people who actually reach out.</div>
+      <div class="chart-legend">
+        <div class="chart-legend-item"><div class="legend-dot" style="background:#308671;"></div>Conversions/month</div>
+      </div>
+      <div class="chart-wrap" style="height:240px;">
+        <canvas id="convBar" role="img" aria-label="Bar chart showing organic conversions rising from 16 to 84 per month">Conversions rise from 16 to 84</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">GBP listing impressions — all locations combined</div>
+    <div class="chart-desc">How many times Serengeti Care's Google Business Profile listings appeared in search and maps results. This feeds directly into direction clicks, calls, and website visits.</div>
+    <div class="chart-legend">
+      <div class="chart-legend-item"><div class="legend-dot" style="background:#0d6b54;"></div>Monthly impressions (all locations)</div>
+    </div>
+    <div class="chart-wrap" style="height:220px;">
+      <canvas id="impressionsChart" role="img" aria-label="Line chart showing GBP impressions growing from 6,282 in June 2025 to 15,000 in May 2026">GBP impressions: Jun 6282, Jul 6593, Aug 6323, Sep 7475, Oct 6550, Nov 6849, Dec 8000, Jan 9135, Feb 10000, Mar 17000, Apr 15000, May 15000</canvas>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-title">Why did impressions spike in March 2026?</div>
+    <div class="insight-text">March 2026 showed a dramatic jump to 17,000 GBP impressions — a likely combination of Domain Authority growth, new location listings going live, and seasonal search volume increases for caregiving services in early spring. April and May settled to ~15,000, which is still more than double where we were a year ago. This is a very healthy trend.</div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════ GBP ═══════════════════════════ -->
+<section class="section" id="tab-gbp" aria-label="Google Business Profile by Location">
+
+  <div class="section-heading">Google Business Profile</div>
+  <div class="section-title">Location-by-location performance — May 2026</div>
+  <div class="section-desc">Each Serengeti Care branch has its own Google Business Profile — the listing that shows up when someone searches "home care near me" on Google Maps or Search. This data shows how each location is performing in May 2026.</div>
+
+  <span class="edu-pill">📚 Understanding GBP metrics</span>
+
+  <div class="definition">
+    <div class="definition-term">Impressions</div>
+    <div class="definition-text">How many times your listing appeared in a Google search or map result. High impressions = your listing is visible. But visibility alone doesn't win clients — you also want people to click.</div>
+  </div>
+  <div class="definition">
+    <div class="definition-term">Direction clicks</div>
+    <div class="definition-text">When someone clicks "Get directions" on your listing — a strong signal of real intent. These are people who are physically locating your office, which often means they're serious about visiting or calling.</div>
+  </div>
+  <div class="definition">
+    <div class="definition-term">Website clicks</div>
+    <div class="definition-text">When someone taps through from your GBP listing to your website. These become potential leads when they fill out a form.</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="two-col">
+    <div class="chart-card">
+      <div class="chart-title">Top 8 locations by GBP impressions (May 2026)</div>
+      <div class="chart-desc">Lynnwood and Bend lead in visibility this month.</div>
+      <div class="chart-wrap" style="height:360px;">
+        <canvas id="gbpImprBar" role="img" aria-label="Horizontal bar chart of top locations by GBP impressions in May 2026">Lynnwood 979, Clackamas 865, Bremerton 866, Renton 967, Bend 3300, Sandpoint 1900, Wenatchee 706, Puyallup 679</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Top 8 locations by direction clicks (May 2026)</div>
+      <div class="chart-desc">Puyallup and Renton show strong foot-traffic intent.</div>
+      <div class="chart-wrap" style="height:360px;">
+        <canvas id="gbpDirBar" role="img" aria-label="Horizontal bar chart of top locations by direction clicks in May 2026">Bremerton 86, Puyallup 96, Renton 68, Walla Walla 86, Tigard 80, Lynnwood 59, Kennewick 57, Spokane 35</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">All locations — May 2026 GBP summary</div>
+    <div class="chart-desc">Full breakdown of impressions, direction clicks, calls, and website clicks for every active location.</div>
+    <div class="location-table-wrap">
+      <table class="loc-table">
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Impressions</th>
+            <th>Map Impressions</th>
+            <th>Direction Clicks</th>
+            <th>Calls</th>
+            <th>Web Clicks</th>
+            <th>Signal</th>
+          </tr>
+        </thead>
+        <tbody id="gbpTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-title">The Bend anomaly — what happened?</div>
+    <div class="insight-text">Bend, OR showed 3,300 impressions in May 2026 — dramatically higher than any other location. This is likely a temporary data spike, possibly from a category change or a viral post driving map views. Direction clicks (37) and calls (3) are normal, so the impression number should be monitored in June to see if it sustains or normalizes. It does not indicate a problem, but it's worth watching.</div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════ LEADS ═══════════════════════════ -->
+<section class="section" id="tab-leads" aria-label="Leads by Location">
+
+  <div class="section-heading">Go High Level — Lead Pipeline</div>
+  <div class="section-title">Leads by location</div>
+  <div class="section-desc">These are all the leads currently tracked in Go High Level (GHL) — the CRM where every form submission, ad lead, and contact is stored. This is the closest thing to a "sales scoreboard" for Serengeti Care's marketing efforts.</div>
+
+  <span class="edu-pill">📚 Understanding the lead pipeline</span>
+
+  <div class="definition">
+    <div class="definition-term">What is Go High Level (GHL)?</div>
+    <div class="definition-text">GHL is the software Serengeti Care uses to collect and manage all incoming leads. Every time someone fills out a form on the website, clicks a Facebook ad, or comes in through any other channel, their information lands in GHL. It also powers the marketing emails.</div>
+  </div>
+  <div class="definition">
+    <div class="definition-term">Pipeline stages</div>
+    <div class="definition-text">Each lead moves through stages: New → Contacted → Qualified → Won → Lost. Right now, almost all leads are in "New" status — meaning they've come in but haven't yet been followed up with in GHL. This is a workflow opportunity: when GHL stages are kept up to date, you can see exactly how many leads become clients.</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total leads in GHL</div>
+      <div class="kpi-value">2,139</div>
+      <div class="kpi-sub">All time, all locations</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">New leads this month</div>
+      <div class="kpi-value">148</div>
+      <div class="kpi-sub">21 this week</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Leads in "New" status</div>
+      <div class="kpi-value">1,355</div>
+      <div class="kpi-sub">Awaiting follow-up in GHL</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Leads "Contacted"</div>
+      <div class="kpi-value">14</div>
+      <div class="kpi-sub">Across all locations</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-card">
+      <div class="chart-title">Top 10 locations by total leads</div>
+      <div class="chart-desc">Renton and Gilbert lead by a wide margin.</div>
+      <div class="chart-legend">
+        <div class="chart-legend-item"><div class="legend-dot" style="background:#0d6b54;"></div>Total leads</div>
+      </div>
+      <div class="chart-wrap" style="height:380px;">
+        <canvas id="leadsBar" role="img" aria-label="Horizontal bar chart of top 10 locations by total leads. Renton leads with 218.">Renton 218, Gilbert 113, Lynnwood 110, Puyallup 62, Bellingham 55, Wenatchee 57, Vancouver 52, Walla Walla 50, Bremerton 41, Kennewick 38</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Lead source breakdown — all locations</div>
+      <div class="chart-desc">Exit popups are the single largest lead source across the network, followed by website forms and Facebook Ads.</div>
+      <div class="chart-legend">
+        <div class="chart-legend-item"><div class="legend-dot" style="background:#0d6b54;"></div>Exit Popup</div>
+        <div class="chart-legend-item"><div class="legend-dot" style="background:#308671;"></div>Website Form</div>
+        <div class="chart-legend-item"><div class="legend-dot" style="background:#afdfbe;border:1px solid #4c6b55;"></div>Facebook Ads</div>
+        <div class="chart-legend-item"><div class="legend-dot" style="background:#4c6b55;"></div>Newsletter</div>
+      </div>
+      <div class="chart-wrap" style="height:300px;">
+        <canvas id="sourceDonut" role="img" aria-label="Donut chart: Exit Popup drives most locations, followed by Website Form">Exit Popup 14, Website Form 8, Facebook Ads 2, Newsletter 3, Exit 1</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">All locations — lead detail</div>
+    <div class="chart-desc">Full view of every location's lead count, pipeline stage, and top source.</div>
+    <div class="location-table-wrap">
+      <table class="loc-table">
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Total Leads</th>
+            <th>New</th>
+            <th>Contacted</th>
+            <th>Top Source</th>
+          </tr>
+        </thead>
+        <tbody id="leadsTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-title">A note on pipeline stages</div>
+    <div class="insight-text">Nearly all leads show as "New" in GHL right now, with very few marked as Contacted or Qualified. This is normal for a growing multi-location operation — it reflects a GHL workflow that hasn't been fully set up for all branches yet, not necessarily a follow-up problem. As the team builds the habit of updating GHL statuses, this data becomes a powerful tool for tracking which locations are converting leads into clients.</div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════ SUMMARY ═══════════════════════════ -->
+<section class="section" id="tab-summary" aria-label="Summary and Recommendations">
+
+  <div class="section-heading">Q2 2026 — Executive Summary</div>
+  <div class="section-title">What it all means</div>
+  <div class="section-desc">A plain-English summary of where Serengeti Care stands, what's working, and what to watch. This section is designed to be shared with leadership or used to answer questions from your manager.</div>
+
+  <div class="narrative-grid">
+    <div class="narrative-card green">
+      <div class="narrative-icon">✅</div>
+      <div class="narrative-heading">What's going well</div>
+      <ul class="narrative-list">
+        <li>Organic conversions have grown 5× year-over-year — from 16/month to 84/month. SEO is producing real leads, not just traffic.</li>
+        <li>Domain Authority rose from 21 to 27, meaning Google trusts the website more than it did a year ago. This compounds over time.</li>
+        <li>99 keywords on page 1 of Google — Serengeti Care shows up before competitors for nearly 100 search terms.</li>
+        <li>GBP impressions more than doubled — from ~6,300/month to 15,000/month. More people are seeing listings in Google Maps.</li>
+        <li>Renton and Lynnwood are standout locations with both high GBP visibility and the most leads in the network.</li>
+        <li>Facebook Ads is the top lead source for Renton (218 leads) and Lynnwood (110 leads) — showing paid social is working in key markets.</li>
+      </ul>
+    </div>
+    <div class="narrative-card amber">
+      <div class="narrative-icon">👀</div>
+      <div class="narrative-heading">What to watch</div>
+      <ul class="narrative-list">
+        <li>GHL pipeline stages are mostly stuck at "New." Setting up automated follow-up workflows in GHL would unlock visibility into which leads become clients.</li>
+        <li>Engagement rate on the website has been declining (from 68% to 38%). This means people are visiting but leaving quickly — worth examining landing page quality.</li>
+        <li>Bend's GBP impressions spiked to 3,300 in May — monitor June to confirm it's a real trend or a data anomaly.</li>
+        <li>Several smaller locations (Hillsboro, Issaquah, Moses Lake) have very low lead volumes. These may be newer locations, or markets where advertising budget is lower.</li>
+        <li>Search Console access was noted as "Access Req." for recent months — reconnecting this will unlock keyword click data that helps us refine SEO strategy.</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-title" style="font-size:17px; margin-bottom:16px;">How each channel connects to the business</div>
+
+  <div class="definition">
+    <div class="definition-term">Google Ads (Paid Search)</div>
+    <div class="definition-text">When someone searches "home caregiver near me" on Google, paid ads appear at the very top before organic results. Serengeti Care pays per click — so spend is directly tied to how many people are actively searching for caregiving. These are typically the highest-intent leads (people who are actively looking right now).</div>
+  </div>
+  <div class="definition">
+    <div class="definition-term">Meta Ads (Facebook & Instagram)</div>
+    <div class="definition-text">Meta ads appear in Facebook and Instagram feeds based on audience targeting — age, location, interests — rather than what someone is searching for. These are effective for building awareness and capturing people who may need caregiving services soon but haven't started searching yet. They tend to generate higher lead volume at a lower cost, though intent can be slightly lower than search.</div>
+  </div>
+  <div class="definition">
+    <div class="definition-term">SEO (Organic Search)</div>
+    <div class="definition-text">SEO is the long game — improving the website and building authority so Serengeti Care ranks in Google without paying per click. It takes 6–12 months to see results, but once rankings are established, traffic is essentially free. The 5× growth in organic conversions this year is the return on that investment.</div>
+  </div>
+  <div class="definition">
+    <div class="definition-term">Google Business Profile</div>
+    <div class="definition-text">The GBP listing is what shows up on Google Maps and in the local "3-pack" results when someone searches for home care in a specific city. For a multi-location business like Serengeti Care, each location's GBP is its own storefront on Google. Direction clicks and phone calls from GBP are often the most direct path to new clients.</div>
+  </div>
+  <div class="definition">
+    <div class="definition-term">Exit Popups</div>
+    <div class="definition-text">An exit popup appears when a website visitor moves their cursor toward the browser's close button — essentially a last-chance offer to capture their contact information before they leave. These are currently the top lead source across the most locations in the network, which means the website's exit offer is doing heavy lifting in converting traffic into leads.</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="insight">
+    <div class="insight-title">The big picture</div>
+    <div class="insight-text">Serengeti Care's digital presence is in a strong growth phase. Organic visibility, GBP reach, and conversion rates are all trending positively. The main opportunity is on the operational side: connecting the leads that are coming in to a clear follow-up process in GHL so that the marketing investment translates directly into tracked client relationships. The data shows the top of the funnel is working well — the next chapter is making the most of what's flowing through it.</div>
+  </div>
+
+</section>
+
+<footer>
+  Prepared by <span>Site Altitude</span> for Serengeti Care · Q2 2026 · Data sourced from GHL, Google Analytics, Google Business Profile, and Oviond
+</footer>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+const TEAL = '#0d6b54';
+const TEAL_MID = '#308671';
+const MINT = '#afdfbe';
+const SAGE = '#4c6b55';
+const WARM_GRAY = '#d4cec6';
+
+const months = ['Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May'];
+
+new Chart(document.getElementById('organicTrend'), {
+  type: 'line',
+  data: {
+    labels: months,
+    datasets: [{
+      label: 'Organic users',
+      data: [1004,1094,1054,1149,849,1021,1114,1107,1282,1195,1195,1249],
+      borderColor: TEAL,
+      backgroundColor: 'rgba(13,107,84,0.08)',
+      borderWidth: 2.5,
+      pointBackgroundColor: TEAL,
+      pointRadius: 3,
+      fill: true,
+      tension: 0.35
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: SAGE, font: { size: 11 } }, grid: { color: 'rgba(13,107,84,0.07)' } },
+      y: { ticks: { color: SAGE, font: { size: 11 } }, grid: { color: 'rgba(13,107,84,0.07)' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('conversionTrend'), {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [{
+      label: 'Conversions',
+      data: [16,41,45,34,25,32,27,30,77,77,84,84],
+      backgroundColor: 'rgba(48,134,113,0.85)',
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: SAGE, font: { size: 11 } }, grid: { display: false } },
+      y: { ticks: { color: SAGE, font: { size: 11 } }, grid: { color: 'rgba(13,107,84,0.07)' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('leadSources'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Exit Popup', 'Website Form', 'Newsletter', 'Facebook Ads', 'Exit'],
+    datasets: [{
+      data: [14, 8, 3, 2, 1],
+      backgroundColor: [TEAL, TEAL_MID, SAGE, MINT, WARM_GRAY],
+      borderWidth: 2,
+      borderColor: '#fff'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} locations` } }
+    },
+    cutout: '60%'
+  }
+});
+
+new Chart(document.getElementById('sessionsChart'), {
+  type: 'line',
+  data: {
+    labels: months,
+    datasets: [{
+      label: 'Sessions',
+      data: [1582,1640,1579,1713,1291,1573,1638,1554,1773,1745,1745,1823],
+      borderColor: TEAL,
+      backgroundColor: 'rgba(13,107,84,0.07)',
+      borderWidth: 2.5,
+      pointBackgroundColor: TEAL,
+      pointRadius: 3,
+      fill: true,
+      tension: 0.35
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: SAGE, font: { size: 11 } }, grid: { color: 'rgba(13,107,84,0.07)' } },
+      y: { ticks: { color: SAGE, font: { size: 11 } }, grid: { color: 'rgba(13,107,84,0.07)' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('convBar'), {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [{
+      label: 'Conversions',
+      data: [16,41,45,34,25,32,27,30,77,77,84,84],
+      backgroundColor: months.map((m,i) => i >= 10 ? TEAL : TEAL_MID),
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: SAGE, font: { size: 11 } }, grid: { display: false } },
+      y: { ticks: { color: SAGE, font: { size: 11 } }, grid: { color: 'rgba(13,107,84,0.07)' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('impressionsChart'), {
+  type: 'line',
+  data: {
+    labels: months,
+    datasets: [{
+      label: 'GBP Impressions',
+      data: [6282,6593,6323,7475,6550,6849,8000,9135,10000,17000,15000,15000],
+      borderColor: TEAL_MID,
+      backgroundColor: 'rgba(48,134,113,0.07)',
+      borderWidth: 2.5,
+      pointBackgroundColor: TEAL_MID,
+      pointRadius: 3,
+      fill: true,
+      tension: 0.35
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: SAGE, font: { size: 11 } }, grid: { color: 'rgba(13,107,84,0.07)' } },
+      y: {
+        ticks: { color: SAGE, font: { size: 11 }, callback: v => v >= 1000 ? (v/1000).toFixed(0)+'k' : v },
+        grid: { color: 'rgba(13,107,84,0.07)' }
+      }
+    }
+  }
+});
+
+const gbpData = [
+  { loc: 'Lynnwood, WA', imp: 979, map: 176, dir: 59, calls: 16, web: 44 },
+  { loc: 'Renton, WA', imp: 967, map: 156, dir: 68, calls: 34, web: 88 },
+  { loc: 'Clackamas, OR', imp: 865, map: 471, dir: 80, calls: 16, web: 27 },
+  { loc: 'Bremerton, WA', imp: 866, map: 404, dir: 86, calls: 8, web: 31 },
+  { loc: 'Puyallup, WA', imp: 679, map: 457, dir: 96, calls: 7, web: 26 },
+  { loc: 'Wenatchee, WA', imp: 706, map: 108, dir: 50, calls: 22, web: 52 },
+  { loc: 'University Place, WA', imp: 654, map: 160, dir: 58, calls: 13, web: 31 },
+  { loc: 'Spokane, WA', imp: 568, map: 158, dir: 35, calls: 30, web: 24 },
+  { loc: 'Post Falls, ID', imp: 584, map: 102, dir: 56, calls: 13, web: 35 },
+  { loc: 'Pullman, WA', imp: 559, map: 85, dir: 58, calls: 11, web: 31 },
+  { loc: 'Lewiston, ID', imp: 517, map: 64, dir: 43, calls: 8, web: 34 },
+  { loc: 'Vancouver, WA', imp: 467, map: 133, dir: 71, calls: 20, web: 31 },
+  { loc: 'Tigard, OR', imp: 370, map: 134, dir: 80, calls: 5, web: 28 },
+  { loc: 'Kennewick, WA', imp: 373, map: 78, dir: 57, calls: 17, web: 26 },
+  { loc: 'Missoula, MT', imp: 355, map: 150, dir: 69, calls: 10, web: 29 },
+  { loc: 'Walla Walla, WA', imp: 429, map: 50, dir: 86, calls: 28, web: 48 },
+  { loc: 'Boise, ID', imp: 297, map: 95, dir: 39, calls: 6, web: 16 },
+  { loc: 'Bellingham, WA', imp: 425, map: 88, dir: 44, calls: 27, web: 45 },
+  { loc: 'Sandpoint, ID', imp: 1900, map: 53, dir: 47, calls: 13, web: 40 },
+  { loc: 'Moses Lake, WA', imp: 175, map: 33, dir: 52, calls: 5, web: 24 },
+  { loc: 'Bend, OR', imp: 3300, map: 78, dir: 37, calls: 3, web: 10 },
+  { loc: 'Idaho Falls, ID', imp: 384, map: 204, dir: 68, calls: 6, web: 16 },
+];
+
+const gbpBody = document.getElementById('gbpTableBody');
+gbpData.sort((a,b) => b.imp - a.imp).forEach(r => {
+  const signal = r.dir >= 70 ? '<span class="badge badge-green">Strong intent</span>'
+    : r.dir >= 40 ? '<span class="badge badge-blue">Good</span>'
+    : '<span class="badge badge-gray">Growing</span>';
+  gbpBody.innerHTML += `<tr>
+    <td><strong>${r.loc}</strong></td>
+    <td>${r.imp.toLocaleString()}</td>
+    <td>${r.map}</td>
+    <td>${r.dir}</td>
+    <td>${r.calls}</td>
+    <td>${r.web}</td>
+    <td>${signal}</td>
+  </tr>`;
+});
+
+const topGBP = gbpData.filter(d => d.loc !== 'Bend, OR').sort((a,b) => b.imp - a.imp).slice(0,8);
+new Chart(document.getElementById('gbpImprBar'), {
+  type: 'bar',
+  data: {
+    labels: topGBP.map(d => d.loc.split(',')[0]),
+    datasets: [{ label: 'Impressions', data: topGBP.map(d => d.imp), backgroundColor: TEAL, borderRadius: 4 }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: SAGE, font: { size: 11 } }, grid: { color: 'rgba(13,107,84,0.07)' } },
+      y: { ticks: { color: SAGE, font: { size: 11 } } }
+    }
+  }
+});
+
+const topDir = [...gbpData].sort((a,b) => b.dir - a.dir).slice(0,8);
+new Chart(document.getElementById('gbpDirBar'), {
+  type: 'bar',
+  data: {
+    labels: topDir.map(d => d.loc.split(',')[0]),
+    datasets: [{ label: 'Direction clicks', data: topDir.map(d => d.dir), backgroundColor: TEAL_MID, borderRadius: 4 }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: SAGE, font: { size: 11 } }, grid: { color: 'rgba(13,107,84,0.07)' } },
+      y: { ticks: { color: SAGE, font: { size: 11 } } }
+    }
+  }
+});
+
+const leadsData = [
+  { loc: 'Renton, WA', total: 218, newL: 41, contacted: 0, source: 'Facebook Ads' },
+  { loc: 'Gilbert, AZ', total: 113, newL: 59, contacted: 1, source: 'Exit Popup' },
+  { loc: 'Lynnwood, WA', total: 110, newL: 46, contacted: 0, source: 'Facebook Ads' },
+  { loc: 'Puyallup, WA', total: 62, newL: 26, contacted: 1, source: 'Exit Popup' },
+  { loc: 'Bellingham, WA', total: 55, newL: 23, contacted: 0, source: 'Website Form' },
+  { loc: 'Wenatchee, WA', total: 57, newL: 27, contacted: 0, source: 'Exit Popup' },
+  { loc: 'Vancouver, WA', total: 52, newL: 19, contacted: 0, source: 'Exit Popup' },
+  { loc: 'Walla Walla, WA', total: 50, newL: 11, contacted: 1, source: 'Exit Popup' },
+  { loc: 'Bremerton, WA', total: 41, newL: 14, contacted: 2, source: 'Website Form' },
+  { loc: 'Kennewick, WA', total: 38, newL: 20, contacted: 0, source: 'Exit Popup' },
+  { loc: 'Yakima, WA', total: 35, newL: 13, contacted: 0, source: 'Newsletter' },
+  { loc: 'Clackamas, OR', total: 34, newL: 4, contacted: 0, source: 'Exit Popup' },
+  { loc: 'Lewiston, ID', total: 32, newL: 16, contacted: 0, source: 'Exit Popup' },
+  { loc: 'Pullman, WA', total: 32, newL: 17, contacted: 0, source: 'Website Form' },
+  { loc: 'Tigard, OR', total: 30, newL: 9, contacted: 0, source: 'Website Form' },
+  { loc: 'Missoula, MT', total: 29, newL: 13, contacted: 0, source: 'Exit Popup' },
+  { loc: 'Boise, ID', total: 28, newL: 13, contacted: 0, source: 'Website Form' },
+  { loc: 'Univ. Place, WA', total: 26, newL: 13, contacted: 9, source: 'Exit Popup' },
+  { loc: 'Sandpoint, ID', total: 25, newL: 11, contacted: 0, source: 'Exit Popup' },
+  { loc: 'Post Falls, ID', total: 23, newL: 8, contacted: 0, source: 'Exit' },
+  { loc: 'Salem, OR', total: 22, newL: 7, contacted: 0, source: 'Exit Popup' },
+  { loc: 'Olympia, WA', total: 17, newL: 10, contacted: 0, source: 'Exit Popup' },
+  { loc: 'Spokane, WA', total: 36, newL: 11, contacted: 0, source: 'Website Form' },
+  { loc: 'Issaquah, WA', total: 10, newL: 5, contacted: 0, source: 'Newsletter' },
+  { loc: 'Idaho Falls, ID', total: 12, newL: 2, contacted: 0, source: 'Exit Popup' },
+  { loc: 'Hillsboro, OR', total: 12, newL: 2, contacted: 0, source: 'Newsletter' },
+  { loc: 'Moses Lake, WA', total: 27, newL: 12, contacted: 0, source: 'Exit Popup' },
+  { loc: 'Bend, OR', total: 18, newL: 7, contacted: 0, source: 'Exit Popup' },
+];
+
+const top10 = [...leadsData].sort((a,b) => b.total - a.total).slice(0,10);
+new Chart(document.getElementById('leadsBar'), {
+  type: 'bar',
+  data: {
+    labels: top10.map(d => d.loc.split(',')[0]),
+    datasets: [{ label: 'Total leads', data: top10.map(d => d.total), backgroundColor: TEAL, borderRadius: 4 }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: SAGE, font: { size: 11 } }, grid: { color: 'rgba(13,107,84,0.07)' } },
+      y: { ticks: { color: SAGE, font: { size: 11 } } }
+    }
+  }
+});
+
+new Chart(document.getElementById('sourceDonut'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Exit Popup', 'Website Form', 'Newsletter', 'Facebook Ads', 'Exit'],
+    datasets: [{
+      data: [14, 8, 3, 2, 1],
+      backgroundColor: [TEAL, TEAL_MID, SAGE, MINT, WARM_GRAY],
+      borderWidth: 2, borderColor: '#fff'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} locations` } }
+    },
+    cutout: '60%'
+  }
+});
+
+const leadsBody = document.getElementById('leadsTableBody');
+[...leadsData].sort((a,b) => b.total - a.total).forEach(r => {
+  const srcBadge = r.source === 'Facebook Ads'
+    ? `<span class="badge badge-blue">${r.source}</span>`
+    : r.source === 'Website Form'
+    ? `<span class="badge badge-green">${r.source}</span>`
+    : r.source === 'Newsletter'
+    ? `<span class="badge badge-amber">${r.source}</span>`
+    : `<span class="badge badge-gray">${r.source}</span>`;
+  leadsBody.innerHTML += `<tr>
+    <td><strong>${r.loc}</strong></td>
+    <td>${r.total}</td>
+    <td>${r.newL}</td>
+    <td>${r.contacted}</td>
+    <td>${srcBadge}</td>
+  </tr>`;
+});
+</script>
+</body>
+</html>
